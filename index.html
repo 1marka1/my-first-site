@@ -1,0 +1,386 @@
+<!doctype html>
+<!-- 1. Header 
+Ширина и отступы: max-width: 1200px, отступы сверху/снизу ~20px. Выровнен по центру.
+Расположение: Flex-строка (justify-content: space-between; align-items: center;). Логотип слева, навигация по центру, соцсети + кнопка справа.
+Типографика: Меню — 16px, обычное начертание. Кнопка — 14px.
+Интерактив: Клик по иконке «гамбургер» (три полоски) — появляется выпадающее меню
+Мобильная версия: Скрываем меню и соцсети, оставляем Логотип и иконку Бургер-меню.
+Повторяющиеся элементы: Кнопка .btn.
+
+2. Hero 
+Ширина и отступы: Контейнер 1200px. Большие отступы сверху и снизу (~100px).
+Расположение: Flex (2 колонки). Слева текст, справа картинки.
+Типографика: Подзаголовок EXTRAORDINARY NFTs — 14px, зеленый, uppercase. Заголовок H1 — огромный (~64px), темный. Текст — 18px, серый.
+Оформление: Справа две картинки с персонажами. Они наложены друг на друга (absolute positioning или negative margin) и имеют скругления border-radius: 30px.
+Мобильная версия: Колонки встают друг под друга (flex-direction: column). Текст по центру, картинки уменьшаются и тоже центрируются.
+Повторяющиеся элементы: Плашки с именами (аватарка + имя + роль) — класс .profile-badge.
+
+3. Images
+Ширина и отступы: На всю ширину экрана (width: 100vw), без отступов.
+Расположение: (flex-wrap: nowrap), скрывающая всё, что не влезает (overflow: hidden).
+
+4. Hey there, we are + Табы
+Ширина и отступы: Контейнер 1200px.
+Расположение: Сверху заголовок и текст по центру. Ниже — ряд кнопок-табов (Jack, Suni, Colin). Еще ниже — Flex-строка из двух колонок (слева аватар, справа текст).
+Типографика: H2 — ~48px. Текст — 16px.
+Оформление: Табы — скругленные кнопки с границей (border). Активный таб имеет черную заливку и белый текст. Аватар — векторная иллюстрация.
+Мобильная версия: Блок с аватаром и текстом перестраивается в колонку (аватар сверху, текст снизу).
+Интерактив: Табы  — при клике на имя меняется картинка и текст справа.
+Повторяющиеся элементы: Кнопки табов .tab-btn, .tab-btn--active.
+
+5. О нас 
+Ширина и отступы: Контейнер 1200px, вертикальные отступы.
+Расположение: Сетка/Флекс, 2 колонки 50/50.
+Типографика: Подзаголовок OUR WORK (14px). H2 (36px).
+Оформление: Слева фото (скругление углов border-radius: 20px). Справа текст и черная кнопка About Codx.
+Мобильная версия: Колонки меняются местами (текст сверху, фото снизу) или просто складываются в колонку.
+Повторяющиеся элементы: Кнопка .btn.
+
+6. Motion Graphic / Digital Illustration
+Ширина и отступы: Контейнер 1200px.
+Расположение: 2 колонки. Слева список из 3-х пунктов, справа большая зеленая карточка с персонажем.
+Типографика: Заголовки пунктов (H3) — 24px.
+Интерактив: слайдер фотографий. Клик по пункту списка (01, 02, 03) или свайп. по клику — открыт выбранный слайд, картинка сдвигается
+Оформление: Маркеры списка — цветные овалы с цифрами (01, 02, 03). Зеленая карточка имеет большой радиус скругления (border-radius: 30px).
+Мобильная версия: Складывается в одну колонку. Список сверху, картинка снизу.
+Повторяющиеся элементы: Маркеры номеров .number-badge.
+
+7. Browse by Collections
+Ширина и отступы: Контейнер 1200px.
+Расположение: Заголовок по центру. Ниже Grid-сетка из 3 колонок. Под сеткой кнопка по центру. Кнопка View all по центру.
+Типографика: H2 по центру. Названия карточек — 18px, жирные.
+Оформление: Карточки с картинками, скругленные углы, текст под картинкой.
+Мобильная версия: Сетка превращается в одну колонку (карточки друг под другом).
+Повторяющиеся элементы: Карточка коллекции .collection-card., .btn
+
+8. Топ NFT
+Ширина и отступы: Контейнер 1200px.
+Расположение: Заголовок по центру. Grid-сетка 3 колонки на 2 ряда (6 карточек). 
+Типографика: Заголовок H2. Названия NFT — 16px.
+Оформление: Карточки с картинкой. Под картинкой: название, ID (серым), иконка глаза (серая) и иконка замка (розовый фон, белый замок).
+Мобильная версия: Сетка 1 или 2 колонки.
+Повторяющиеся элементы: Карточка NFT .nft-card, иконки .icon-view, .icon-lock.
+Интерактив: модальное окно по клику на карточку. внутри модального окна:  большая картинка NFT слева, справа: Название , ID, имя автора (с аватаркой),
+Описание (текст-рыба), текущая цена и кнопка «Купить». Иконка закрытия в правом верхнем углу
+
+9. FAQ
+Ширина и отступы: Контейнер 1200px.
+Расположение: Слева большой заголовок FAQ, снизу колонка с вопросами (Flex).
+Типографика: Заголовок H2. Текст вопросов — 18px.
+Оформление: Вопросы разделены тонкими серыми линиями (border-bottom). Справа от вопроса иконка стрелочки вниз.
+Мобильная версия: Заголовок встает над списком вопросов.
+Интерактив: Аккордеон — при клике на вопрос раскрывается скрытый текст ответа, а стрелочка переворачивается.
+
+11. Footer 
+Ширина и отступы: Контейнер 1200px.
+Расположение: Grid-сетка из 4-х колонок.
+Типографика: Заголовки колонок — 18px. Ссылки — 14px, серые.
+Оформление: Форма — это серый инпут с закруглением и черная кнопка Sign up (они могут быть в одной строке). В самом низу — копирайт и кредиты.
+Мобильная версия: Сетка складывается в 1 или 2 колонки. Форма подписки встает в одну строку (input + кнопка).
+Интерактив: валидация email. После нажатия: проверка email. Если ошибка — красная рамка, если успех — сообщение «Спасибо»
+
+ -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodX — NFT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+ 
+<!-- 1. Header -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top"><img src="images/IMAGE (2).svg" alt="CodX"></a>
+    <nav class="nav" id="main-menu" data-menu aria-label="Основная навигация">
+      <a href="#about">About us</a>
+      <a href="#nfts">NFTs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header__right">
+      <div class="socials">
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+      <a class="btn" href="#">View on OpenSea</a>
+    </div>
+    <button class="menu-button" type="button" data-menu-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu">☰</button>
+  </div>
+</header>
+ 
+<main id="top">
+ 
+  <!-- 2. Hero -->
+  <section class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow">Extraordinary NFTs</p>
+      <h1>Change your Digital Experience</h1>
+      <p class="hero__desc">Suspendisse sem neque, auctor a elementum ut, varius vel leo. Donec diam arcu, porta et magna at</p>
+    </div>
+    <div class="hero__images">
+      <img class="hero__img hero__img--back" src="images/boy.svg" alt="Персонаж с доской для серфинга">
+      <img class="hero__img hero__img--front" src="images/girl.svg" alt="Персонаж в красном плаще">
+      <div class="profile-badge profile-badge--top">
+        <img src="images/boy.svg" alt="">
+        <div><strong>Lee Stone</strong><span>Lee Stone</span></div>
+      </div>
+      <div class="profile-badge profile-badge--bottom">
+        <img src="images/girl.svg" alt="">
+        <div><strong>Mia Potter</strong><span>Digital creator</span></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- 3. Images -->
+  <section class="strip">
+    <img src="images/Frame.svg" alt="Лента персонажей коллекции">
+  </section>
+ 
+  <!-- 4. Табы -->
+  <section class="section container team" id="about" data-tabs>
+    <h2 class="section__title">Hey there, we are</h2>
+    <p class="team__lead">Suspendisse sem neque, auctor a elementum ut, varius vel leo. Donec diam arcu, porta et magna at</p>
+ 
+    <div class="tabs" role="tablist" aria-label="Команда">
+      <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="jack">Jack</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="suni">Suni</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="colin">Colin</button>
+    </div>
+ 
+    <div class="tab-panel" role="tabpanel" data-panel="jack">
+      <img src="images/IMAGE (3).svg" alt="Jack">
+      <div>
+        <p class="role">Digital Artist</p>
+        <h3>Pellentesque blandit in quam rhoncus</h3>
+        <p>Suspendisse ante mauris, volutpat congue sem ac, ultrices tempor lorem. Nullam eget vehicula tellus, ac consectetur urna. Mauris tincidunt, libero id ultrices tincidunt, mi leo pharetra dolor.</p>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" data-panel="suni" hidden>
+      <img src="images/man.svg" alt="Suni">
+      <div>
+        <p class="role">Motion Designer</p>
+        <h3>Vestibulum consectetur vestibulum tristique</h3>
+        <p>Nulla facilisi. Praesent molestie diam eu enim aliquet pellentesque. Sed purus neque, maximus fermentum bibendum et, porta in sapien.</p>
+      </div>
+    </div>
+    <div class="tab-panel" role="tabpanel" data-panel="colin" hidden>
+      <img src="images/girl.svg" alt="Colin">
+      <div>
+        <p class="role">Photographer</p>
+        <h3>Donec posuere massa nec arcu</h3>
+        <p>Quisque at justo semper, faucibus eros sit amet, scelerisque lorem. Nulla eget justo at eros varius consequat.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- 5. О нас -->
+  <section class="section container about">
+    <img class="about__img" src="images/IMAGE (4).svg" alt="Художник рисует карикатуру">
+    <div>
+      <p class="about__label">Our work</p>
+      <h2>“Um… what’s going on here?”</h2>
+      <p>Nulla facilisi. Praesent molestie diam eu enim aliquet pellentesque. Vestibulum consectetur vestibulum tristique. Sed purus neque, maximus fermentum bibendum et, porta in sapien.</p>
+      <a class="btn" href="#">About Codx</a>
+    </div>
+  </section>
+ 
+  <!-- 6. Слайдер -->
+  <section class="section container services" data-slider>
+    <ul class="services__list">
+      <li>
+        <button class="service is-active" type="button" data-slider-go="0">
+          <span class="number-badge number-badge--green">01</span>
+          <span class="service__title">Motion Graphic</span>
+          <span>Suspendisse sem neque, auctor a elementum ut, varius vel leo. Donec diam arcu, porta et magna at</span>
+        </button>
+      </li>
+      <li>
+        <button class="service" type="button" data-slider-go="1">
+          <span class="number-badge number-badge--pink">02</span>
+          <span class="service__title">Digital Illustration</span>
+          <span>Suspendisse sem neque, auctor a elementum ut, varius vel leo. Donec diam arcu, porta et magna at</span>
+        </button>
+      </li>
+      <li>
+        <button class="service" type="button" data-slider-go="2">
+          <span class="number-badge number-badge--yellow">03</span>
+          <span class="service__title">Photography</span>
+          <span>Suspendisse sem neque, auctor a elementum ut, varius vel leo. Donec diam arcu, porta et magna at</span>
+        </button>
+      </li>
+    </ul>
+    <div class="slider">
+      <img class="slide" src="images/man.svg" alt="Motion Graphic" data-slide>
+      <img class="slide" src="images/boy.svg" alt="Digital Illustration" data-slide hidden>
+      <img class="slide" src="images/girl.svg" alt="Photography" data-slide hidden>
+      <button class="slider__btn slider__btn--prev" type="button" data-slider-prev aria-label="Предыдущий слайд">←</button>
+      <button class="slider__btn slider__btn--next" type="button" data-slider-next aria-label="Следующий слайд">→</button>
+      <span class="slider__counter" data-slider-counter aria-live="polite">1 / 3</span>
+    </div>
+  </section>
+ 
+  <!-- 7. Коллекции -->
+  <section class="section container">
+    <h2 class="section__title">Browse by Collections</h2>
+    <div class="grid">
+      <article class="collection-card">
+        <img src="images/IMAGE (6).svg" alt="Пиксельная улыбка">
+        <h3>Collectibles</h3>
+      </article>
+      <article class="collection-card">
+        <img src="images/IMAGE (7).svg" alt="Персонаж на диване">
+        <h3>Art</h3>
+      </article>
+      <article class="collection-card">
+        <img src="images/IMAGE (8).svg" alt="Фотография с цветным дымом">
+        <h3>Photography</h3>
+      </article>
+    </div>
+    <p class="center"><a class="btn" href="#">View all</a></p>
+  </section>
+ 
+  <!-- 8. Топ NFT -->
+  <section class="section container" id="nfts">
+    <h2 class="section__title">Top NFT</h2>
+    <div class="grid">
+      <article class="nft-card" data-title="White Bear" data-id="#54385" data-image="images/IMAGE (9).svg" data-author="Mia Potter" data-author-img="images/girl.svg" data-price="0.45 ETH">
+        <button class="nft-card__open" type="button" data-modal-open><img src="images/IMAGE (9).svg" alt="White Bear"></button>
+        <div class="nft-card__row">
+          <h3>White Bear <b>#54385</b></h3>
+          <div><span class="icon-view">👁</span> <span class="icon-lock">🔒</span></div>
+        </div>
+      </article>
+      <article class="nft-card" data-title="Happy Luca" data-id="#54395" data-image="images/IMAGE (10).svg" data-author="Lee Stone" data-author-img="images/boy.svg" data-price="0.62 ETH">
+        <button class="nft-card__open" type="button" data-modal-open><img src="images/IMAGE (10).svg" alt="Happy Luca"></button>
+        <div class="nft-card__row">
+          <h3>Happy Luca <b>#54395</b></h3>
+          <div><span class="icon-view">👁</span> <span class="icon-lock">🔒</span></div>
+        </div>
+      </article>
+      <article class="nft-card" data-title="Dodo" data-id="#54376" data-image="images/IMAGE (11).svg" data-author="Colin Reed" data-author-img="images/man.svg" data-price="0.31 ETH">
+        <button class="nft-card__open" type="button" data-modal-open><img src="images/IMAGE (11).svg" alt="Dodo"></button>
+        <div class="nft-card__row">
+          <h3>Dodo <b>#54376</b></h3>
+          <div><span class="icon-view">👁</span> <span class="icon-lock">🔒</span></div>
+        </div>
+      </article>
+      <article class="nft-card" data-title="Nano Nano" data-id="#54348" data-image="images/IMAGE (14).svg" data-author="Mia Potter" data-author-img="images/girl.svg" data-price="0.88 ETH">
+        <button class="nft-card__open" type="button" data-modal-open><img src="images/IMAGE (14).svg" alt="Nano Nano"></button>
+        <div class="nft-card__row">
+          <h3>Nano Nano <b>#54348</b></h3>
+          <div><span class="icon-view">👁</span> <span class="icon-lock">🔒</span></div>
+        </div>
+      </article>
+      <article class="nft-card" data-title="Zombie" data-id="#54337" data-image="images/IMAGE (13).svg" data-author="Lee Stone" data-author-img="images/boy.svg" data-price="0.27 ETH">
+        <button class="nft-card__open" type="button" data-modal-open><img src="images/IMAGE (13).svg" alt="Zombie"></button>
+        <div class="nft-card__row">
+          <h3>Zombie <b>#54337</b></h3>
+          <div><span class="icon-view">👁</span> <span class="icon-lock">🔒</span></div>
+        </div>
+      </article>
+      <article class="nft-card" data-title="Pink Devil" data-id="#54392" data-image="images/IMAGE (12).svg" data-author="Colin Reed" data-author-img="images/man.svg" data-price="0.54 ETH">
+        <button class="nft-card__open" type="button" data-modal-open><img src="images/IMAGE (12).svg" alt="Pink Devil"></button>
+        <div class="nft-card__row">
+          <h3>Pink Devil <b>#54392</b></h3>
+          <div><span class="icon-view">👁</span> <span class="icon-lock">🔒</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="center"><a class="btn" href="#">View all</a></p>
+  </section>
+ 
+  <!-- 9. FAQ -->
+  <section class="section container" id="faq" data-accordion>
+    <h2>FAQ</h2>
+    <div class="accordion-item">
+      <button class="accordion-title" type="button" data-accordion-button aria-expanded="false">Donec posuere massa nec arcu scelerisque, blandit mattis justo blandit</button>
+      <div class="accordion-panel" data-accordion-content hidden><p>Suspendisse sem neque, auctor a elementum ut, varius vel leo.</p></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-title" type="button" data-accordion-button aria-expanded="false">Quisque at justo semper, faucibus eros sit amet, scelerisque lorem.</button>
+      <div class="accordion-panel" data-accordion-content hidden><p>Nulla facilisi. Praesent molestie diam eu enim aliquet pellentesque.</p></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-title" type="button" data-accordion-button aria-expanded="false">Nulla eget justo at eros varius consequat.</button>
+      <div class="accordion-panel" data-accordion-content hidden><p>Sed purus neque, maximus fermentum bibendum et, porta in sapien.</p></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-title" type="button" data-accordion-button aria-expanded="false">Vivamus non nibh quis massa laoreet semper et eu quam</button>
+      <div class="accordion-panel" data-accordion-content hidden><p>Suspendisse ante mauris, volutpat congue sem ac, ultrices tempor lorem.</p></div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-title" type="button" data-accordion-button aria-expanded="false">Morbi quis nisi tempus, mollis turpis ut, mollis massa.</button>
+      <div class="accordion-panel" data-accordion-content hidden><p>Mauris tincidunt, libero id ultrices tincidunt, mi leo pharetra dolor.</p></div>
+    </div>
+  </section>
+</main>
+ 
+<!-- Модальное окно (карточка NFT) -->
+<dialog class="modal" data-modal aria-labelledby="modal-title">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+    <img src="images/IMAGE (9).svg" alt="White Bear" data-modal-image>
+    <div>
+      <h2 id="modal-title" data-modal-title>White Bear</h2>
+      <p class="muted" data-modal-id>ID #54385</p>
+      <p class="author"><img src="images/girl.svg" alt="" data-modal-author-img> <span data-modal-author>Mia Potter</span></p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sem neque, auctor a elementum ut.</p>
+      <p>Текущая цена: <strong data-modal-price>0.45 ETH</strong></p>
+      <button class="btn" type="button">Купить</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 11. Footer -->
+<footer class="footer" id="contact">
+  <div class="container footer__grid">
+    <div>
+      <img class="footer__logo" src="images/IMAGE (2).svg" alt="CodX">
+      <p>Join the community</p>
+      <div class="socials">
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h3>Site</h3>
+      <a href="#about">About us</a>
+      <a href="#nfts">NFTs</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer__col">
+      <h3>Utility</h3>
+      <a href="#">Style guide</a>
+      <a href="#">Lincensing</a>
+      <a href="#">404</a>
+    </div>
+    <div>
+      <h2>Stay in the loop</h2>
+      <p>Suspendisse sem neque, auctor a elementum ut, varius vel leo. Donec diam arcu, porta et magna at</p>
+      <form class="subscribe" data-form novalidate>
+        <label for="email" class="visually-hidden">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email">
+        <button class="btn" type="submit">Sign up</button>
+        <p class="form-message form-message--error" data-form-error aria-live="polite" hidden>Введите корректный email</p>
+        <p class="form-message form-message--success" data-form-success aria-live="polite" hidden>Спасибо!</p>
+      </form>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2022 All rights reserved.</p>
+    <p>Created By Udesly Powered By Webflow</p>
+  </div>
+</footer>
+ 
+<!-- Уведомление о cookie -->
+<aside class="cookie" data-cookie role="region" aria-label="Уведомление о cookie" hidden>
+  <p>Мы используем cookie, чтобы сайт работал удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+  <button class="btn" type="button" data-cookie-accept>Принять</button>
+</aside>
+
+</body>
+</html>
